@@ -1,0 +1,41 @@
+# playbook to search for and remove configuration from ios device 
+
+---
+- hosts: CSR_Routers
+
+  tasks:
+    - name: show run on device 
+      ios_command:
+        commands:
+          - show run
+          - show run | sec router ospf
+      register: config 
+
+    - name: find config  
+      set_fact: 
+        _loopvar="{{ config.stdout[0] | regex_findall('^interface Loopback(\S+)', multiline=true) }}"
+        _ospf="{{ config.stdout[1] | regex_findall('^\\s+network (.+)', multiline=true) }}"
+
+    - name: remove old loopbacks 
+      ios_config:
+        lines:
+          - "no interface loopback {{ item }}"
+      with_items: "{{ _loopvar }}"
+     
+
+    - name: remove old network statement 
+      ios_config:
+        parents: router ospf 10
+        lines: 
+          - "no network {{ item }}"
+      with_items: "{{ _ospf }}"
+
+
+      # push template to routers 
+
+    - name: push templates to devices 
+      ios_config:
+        src: "./templates/2026-12-01/{{inventory_hostname}}-2026-12-01.BGP.txt"
+      sa
+    
+          

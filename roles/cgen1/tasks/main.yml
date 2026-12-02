@@ -1,0 +1,28 @@
+---
+
+# cpature the date/time, filter it, save as veriable called DT and then create a directory
+
+    - name: Look for Date and Time 
+      setup:
+        filter: ansible_date_time
+        gather_subset: "!all"
+
+    - name: Set this as fact
+      set_fact:
+        DT: "{{ansible_date_time.date}}"
+
+    - name: Create Directory
+      file: 
+        path: ~/afne/templates/{{hostvars.localhost.DT}}
+        state: directory 
+      delegate_to: localhost
+      run_once: true
+
+# this part of the file will specify the source of the template and destination to store it. Loop through the .J2 with extended to feature.
+
+    - name: Generate configuration files and store in template folder
+      template: src=cgen1.j2 dest=~/afne/templates/{{hostvars.localhost.DT}}/{{item.hostname}}-{{hostvars.localhost.DT}}.BGP.txt
+      loop: "{{ routers }}"
+      loop_control:
+        extended: true
+  

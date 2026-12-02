@@ -1,0 +1,19 @@
+## Ansible Host File 
+
+[CSR_Routers]
+
+CSR-01 ansible_host={add ip address}
+CSR-02 ansible_host={add ip address}
+CSR-03 ansible_host={add ip address}
+#CSR-04 ansible_host={add ip address}
+
+
+[nxos]
+
+NX-01 ansible_host={add ip address}
+NX-02 ansible_host={add ip address}
+
+
+
+
+

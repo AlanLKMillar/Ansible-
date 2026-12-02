@@ -1,0 +1,15 @@
+
+
+
+{% set next_router = ansible_loop.nextitem if not ansible_loop.last else routers [0] %}
+
+interface {{item.loopbackinterface}}
+ip address {{item.loopback}} {{item.subnetmask}}
+!
+router ospf 10
+network {{item.loopback}} 0.0.0.0 area 0
+!
+router bgp {{item.AS}}
+ bgp log-neighbor-changes
+ neighbor {{next_router.loopback}} remote-as {{next_router.AS}}
+ neighbor {{next_router.loopback}} update-source {{item.loopbackinterface}}

@@ -1,0 +1,13 @@
+---
+routers:
+  - hostname: CSR-01
+    loopbackinterface: loopback0
+    loopback: 1.1.1.1 
+    subnetmask: 255.255.255.255
+    AS: 65500 
+
+  - hostname: CSR-02
+    loopbackinterface: loopback0
+    loopback: 2.2.2.2
+    subnetmask: 255.255.255.255
+    AS: 65500

@@ -1,0 +1,14 @@
+# playbook to generate configuration 
+
+---
+- name: initiate template generation
+  hosts: localhost
+    
+  roles: 
+   - cgen1
+
+
+
+
+  
+
